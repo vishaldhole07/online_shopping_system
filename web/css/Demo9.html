@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #007bff;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .faq-container {
+            width: 60%;
+            margin: 30px auto;
+        }
+        .faq {
+            background: white;
+            border-radius: 5px;
+            margin: 10px 0;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .faq h4 {
+            cursor: pointer;
+            margin: 0;
+        }
+        .faq p {
+            display: none; /* Initially hide answers */
+            margin: 10px 0 0;
+        }
+        .faq.active p {
+            display: block; /* Show answer when active */
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Frequently Asked Questions</h1>
+</header>
+
+<div class="faq-container">
+    <div class="faq">
+        <h4>Question 1: What is this website about?</h4>
+        <p>This website provides information about various topics.</p>
+    </div>
+    <div class="faq">
+        <h4>Question 2: How can I contact support?</h4>
+        <p>You can contact support via the Contact Us page.</p>
+    </div>
+    <div class="faq">
+        <h4>Question 3: Is there a mobile version?</h4>
+        <p>Yes, the website is fully responsive and works on mobile devices.</p>
+    </div>
+</div>
+
+<script>
+    // JavaScript to toggle FAQ answers
+    document.querySelectorAll('.faq h4').forEach(item => {
+        item.addEventListener('click', () => {
+            const faq = item.parentElement;
+            faq.classList.toggle('active');
+        });
+    });
+</script>
+
+</body>
+</html>

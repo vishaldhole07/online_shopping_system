@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ Accordion</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .faq {
+            background: white;
+            border-radius: 5px;
+            margin: 10px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .faq h4 {
+            margin: 0;
+            padding: 15px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+        .faq p {
+            display: none;
+            padding: 15px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Frequently Asked Questions</h1>
+<div class="faq">
+    <h4>Question 1: What is your return policy?</h4>
+    <p>Our return policy allows returns within 30 days of purchase.</p>
+</div>
+<div class="faq">
+    <h4>Question 2: How do I track my order?</h4>
+    <p>You can track your order through the tracking link provided in your confirmation email.</p>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('.faq h4').click(function() {
+            $(this).next('p').slideToggle();
+            $(this).parent('.faq').siblings().find('p').slideUp(); // Close other answers
+        });
+    });
+</script>
+
+</body>
+</html>
